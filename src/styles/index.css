@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom small helpers */
+body, html, #root { height: 100%; }
+
+/* Background similar to Netflix: dark gradient overlay */
+.bg-netflix {
+  background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1500&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Netflix red-ish button */
+.btn-netflix {
+  @apply px-6 py-2 rounded font-semibold;
+  background-color: #e50914;
+  color: white;
+}
+
+.input-error {
+  border-color: #ff4d4f;
+}
