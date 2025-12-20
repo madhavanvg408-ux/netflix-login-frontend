@@ -38,9 +38,9 @@ export default function Login() {
     setLoading(true);
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/login",
-        form
-      );
+        "https://netflix-login-backend.vercel.app/api/login",
+  formData
+)
       if (res.data.success) {
         navigate("/dashboard");
       } else {
