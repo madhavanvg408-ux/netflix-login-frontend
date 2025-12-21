@@ -5,49 +5,65 @@ import Input from "../components/Input";
 
 export default function Login() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: "", password: "" });
+
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
+
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const validate = () => {
     const errs = {};
-    if (!form.email) errs.email = "Email is required";
-    else if (!/^\S+@\S+\.\S+$/.test(form.email))
-      errs.email = "Enter a valid email";
 
-    if (!form.password) errs.password = "Password is required";
-    else if (form.password.length < 6)
+    if (!form.email) {
+      errs.email = "Email is required";
+    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+      errs.email = "Enter a valid email";
+    }
+
+    if (!form.password) {
+      errs.password = "Password is required";
+    } else if (form.password.length < 6) {
       errs.password = "Password must be at least 6 characters";
+    }
 
     return errs;
   };
 
   const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    setErrors((prev) => ({ ...prev, [e.target.name]: "" }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
     setServerError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const v = validate();
-    setErrors(v);
-    if (Object.keys(v).length) return;
+
+    const validationErrors = validate();
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
 
     setLoading(true);
+
     try {
       const res = await axios.post(
-        "https://netflix-login-backend.vercel.app/api/login",
-  formData
-)
+        "https://netflix-login-backend-pi.vercel.app/api/login",
+        form
+      );
+
       if (res.data.success) {
         navigate("/dashboard");
       } else {
         setServerError(res.data.message || "Invalid credentials");
       }
     } catch (err) {
-      setServerError(err.response?.data?.message || "Server error");
+      setServerError(
+        err.response?.data?.message || "Unable to login. Try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -55,9 +71,8 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 bg-black">
-      {/* CENTERED CARD */}
       <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold mb-1">Sign In</h1>
+        <h1 className="text-3xl font-bold mb-1 text-white">Sign In</h1>
         <p className="text-sm text-gray-400 mb-6">
           Enter your account to continue
         </p>
@@ -111,5 +126,3 @@ export default function Login() {
     </div>
   );
 }
-
-
